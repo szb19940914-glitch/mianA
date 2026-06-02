@@ -133,6 +133,40 @@ def render_sidebar() -> None:
         key="input_date",
     )
 
+    with st.expander("💼 持仓评估（可选）", expanded=False):
+        st.number_input(
+            "买入价",
+            min_value=0.0,
+            value=0.0,
+            step=0.01,
+            format="%.3f",
+            key="position_purchase_price",
+            help="你的实际买入成本价；不填写则跳过持仓评估",
+        )
+        st.number_input(
+            "当前价",
+            min_value=0.0,
+            value=0.0,
+            step=0.01,
+            format="%.3f",
+            key="position_current_price",
+            help="当前市场价格或你希望评估的目标价格",
+        )
+        st.number_input(
+            "持仓数量（股）",
+            min_value=0,
+            value=0,
+            step=100,
+            key="position_shares",
+            help="可选；填写后会估算总浮盈浮亏",
+        )
+        st.selectbox(
+            "风险偏好",
+            ["保守", "稳健", "积极"],
+            index=1,
+            key="position_risk_preference",
+        )
+
     with st.expander("⚙️ 模型配置", expanded=False):
         _render_llm_config()
 
@@ -151,9 +185,21 @@ def render_sidebar() -> None:
         else:
             if resolved_code != ticker.strip():
                 st.success(f"✅ {ticker.strip()} → {resolved_code}")
+            position_purchase_price = st.session_state.get("position_purchase_price") or 0.0
+            position_current_price = st.session_state.get("position_current_price") or 0.0
+            position_context = None
+            if position_purchase_price > 0 and position_current_price > 0:
+                position_context = {
+                    "purchase_price": float(position_purchase_price),
+                    "current_price": float(position_current_price),
+                    "shares": int(st.session_state.get("position_shares") or 0),
+                    "risk_preference": st.session_state.get("position_risk_preference", "稳健"),
+                }
+
             st.session_state["start_analysis"] = {
                 "ticker": resolved_code,
                 "trade_date": trade_date.strftime("%Y-%m-%d"),
+                "position_context": position_context,
             }
             st.session_state["viewing_history"] = None
 

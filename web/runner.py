@@ -70,6 +70,7 @@ def _infer_active_stage(tracker: ProgressTracker) -> None:
 def _run(ticker: str, trade_date: str, config: dict, tracker: ProgressTracker) -> None:
     """Execute the full pipeline in the current thread."""
     from cli.stats_handler import StatsCallbackHandler
+    from tradingagents.agents.utils.position_evaluator import evaluate_position
     from tradingagents.graph.trading_graph import TradingAgentsGraph
 
     stats = StatsCallbackHandler()
@@ -94,11 +95,21 @@ def _run(ticker: str, trade_date: str, config: dict, tracker: ProgressTracker) -
         tracker.update_stats(s["llm_calls"], s["tool_calls"], s["tokens_in"], s["tokens_out"])
 
     signal = graph.process_signal(last_chunk.get("final_trade_decision", ""))
+    position_context = tracker.position_context or {}
+    position_advice = evaluate_position(
+        position_context.get("purchase_price"),
+        position_context.get("current_price"),
+        position_context.get("shares"),
+        signal,
+        position_context.get("risk_preference", "稳健"),
+    )
+    if position_advice:
+        last_chunk["position_advice"] = position_advice
 
     graph.ticker = ticker
     graph._log_state(trade_date, last_chunk)
 
-    tracker.mark_complete(last_chunk, signal)
+    tracker.mark_complete(last_chunk, signal, position_advice)
 
 
 def run_analysis_in_thread(

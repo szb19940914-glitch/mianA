@@ -188,6 +188,7 @@ if start_req:
     tracker = ProgressTracker(
         ticker=start_req["ticker"],
         trade_date=start_req["trade_date"],
+        position_context=start_req.get("position_context"),
     )
     st.session_state["tracker"] = tracker
     run_analysis_in_thread(
@@ -210,7 +211,7 @@ if viewing_history:
         signal = extract_signal(state)
         ticker = Path(viewing_history).parent.parent.name
         trade_date = Path(viewing_history).stem.replace("full_states_log_", "")
-        render_report(state, ticker, trade_date, signal)
+        render_report(state, ticker, trade_date, signal, position_advice=state.get("position_advice"))
     except Exception as exc:
         st.error(f"加载失败: {exc}")
 
@@ -228,6 +229,7 @@ elif tracker and tracker.is_complete:
         tracker.trade_date,
         tracker.signal,
         elapsed=tracker.elapsed,
+        position_advice=tracker.position_advice,
     )
 
 # State 4: Analysis errored

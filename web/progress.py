@@ -44,6 +44,8 @@ class ProgressTracker:
 
     final_state: dict[str, Any] = field(default_factory=dict)
     signal: str = ""
+    position_context: dict[str, Any] | None = None
+    position_advice: dict[str, Any] | None = None
 
     llm_calls: int = 0
     tool_calls: int = 0
@@ -64,10 +66,16 @@ class ProgressTracker:
                 self.stage_reports[stage_id] = report
             self.current_stage = ""
 
-    def mark_complete(self, final_state: dict, signal: str) -> None:
+    def mark_complete(
+        self,
+        final_state: dict,
+        signal: str,
+        position_advice: dict[str, Any] | None = None,
+    ) -> None:
         with self._lock:
             self.final_state = final_state
             self.signal = signal
+            self.position_advice = position_advice
             self.is_running = False
             self.is_complete = True
 

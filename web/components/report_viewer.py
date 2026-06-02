@@ -40,6 +40,7 @@ def render_report(
     trade_date: str,
     signal: str,
     elapsed: float | None = None,
+    position_advice: dict[str, Any] | None = None,
 ) -> None:
     """Render the full analysis report."""
 
@@ -74,6 +75,41 @@ def render_report(
     )
 
     st.caption("⚠️ 本报告由 AI 自动生成，仅供学习研究，不构成投资建议。")
+
+    if position_advice:
+        pnl = position_advice["total_pnl"]
+        pnl_text = "未填写持仓数量" if pnl is None else f"{pnl:.2f} 元"
+        action = position_advice["action"]
+        action_color = "#22c55e" if "加仓" in action or "购入" in action else "#ef4444" if "减持" in action or "清仓" in action else "#fbbf24"
+        st.markdown(
+            f"""
+            <div style="
+                background: radial-gradient(circle at top left, rgba(255,90,31,0.22), rgba(22,22,22,0.95) 42%);
+                border: 1px solid rgba(255,90,31,0.35);
+                border-radius: 18px;
+                padding: 1.4rem 1.6rem;
+                margin: 0 0 1.5rem;
+                box-shadow: 0 18px 44px rgba(0,0,0,0.26);
+            ">
+                <div style="font-size:0.85rem; color:#aaa; letter-spacing:1px;">POSITION ADVICE</div>
+                <div style="display:flex; align-items:baseline; gap:0.8rem; margin:0.35rem 0 1rem; flex-wrap:wrap;">
+                    <span style="font-size:2rem; font-weight:900; color:{action_color};">{action}</span>
+                    <span style="font-size:0.95rem; color:#d6d3cd;">{position_advice['risk_preference']}风险偏好 · {position_advice['risk_label']}</span>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:0.75rem;">
+                    <div><div style="color:#888; font-size:0.75rem;">买入价</div><div style="color:#f5f1eb; font-weight:700;">{position_advice['purchase_price']:.3f}</div></div>
+                    <div><div style="color:#888; font-size:0.75rem;">当前价</div><div style="color:#f5f1eb; font-weight:700;">{position_advice['current_price']:.3f}</div></div>
+                    <div><div style="color:#888; font-size:0.75rem;">收益率</div><div style="color:{action_color}; font-weight:700;">{position_advice['return_pct']:.2f}%</div></div>
+                    <div><div style="color:#888; font-size:0.75rem;">总浮盈浮亏</div><div style="color:#f5f1eb; font-weight:700;">{pnl_text}</div></div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.expander("查看持仓评估依据", expanded=True):
+            for reason in position_advice["reasons"]:
+                st.markdown(f"- {reason}")
+        st.markdown("---")
 
     # Markdown export always works (no font dependency); PDF is generated
     # lazily and guarded so a PDF/font failure never crashes the results page.
