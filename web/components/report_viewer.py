@@ -31,6 +31,8 @@ _ANALYST_SECTIONS = [
     ("policy_report", "🏛️ 政策分析"),
     ("hot_money_report", "🔥 游资追踪"),
     ("lockup_report", "🔒 解禁/减持"),
+    ("market_cycle_report", "🕰️ 近20年牛熊周期"),
+    ("short_term_report", "🎯 3-5天短线操作"),
 ]
 
 

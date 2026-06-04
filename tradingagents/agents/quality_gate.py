@@ -8,6 +8,8 @@ REPORT_FIELDS = {
     "policy": "policy_report",
     "hot_money": "hot_money_report",
     "lockup": "lockup_report",
+    "market_cycle": "market_cycle_report",
+    "short_term": "short_term_report",
 }
 
 ANALYST_NAMES = {
@@ -18,6 +20,8 @@ ANALYST_NAMES = {
     "policy": "政策分析师",
     "hot_money": "游资追踪师",
     "lockup": "解禁监控师",
+    "market_cycle": "牛熊周期分析师",
+    "short_term": "短线操作分析师",
 }
 
 MIN_REPORT_LENGTH = 200
@@ -80,7 +84,7 @@ def _build_review_prompt(
 
     all_reports = "\n\n".join(report_sections)
 
-    return f"""你是数据质量审核员。以下是 7 位分析师对 {ticker} 在 {trade_date} 的研究报告。请逐一审核。
+    return f"""你是数据质量审核员。以下是 {len(REPORT_FIELDS)} 位分析师对 {ticker} 在 {trade_date} 的研究报告。请逐一审核。
 
 {all_reports}
 
@@ -101,6 +105,8 @@ def _build_review_prompt(
 | 政策分析师 | ... | ... | ... | ... |
 | 游资追踪师 | ... | ... | ... | ... |
 | 解禁监控师 | ... | ... | ... | ... |
+| 牛熊周期分析师 | ... | ... | ... | ... |
+| 短线操作分析师 | ... | ... | ... | ... |
 
 **整体评级**: A/B/C/D/F
 **数据可信度**: 高/中/低

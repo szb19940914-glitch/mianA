@@ -14,6 +14,8 @@ _REPORT_KEY_TO_STAGE = {s["report_key"]: s["id"] for s in PIPELINE_STAGES}
 _ANALYST_REPORT_KEYS = [
     "market_report", "sentiment_report", "news_report",
     "fundamentals_report", "policy_report", "hot_money_report", "lockup_report",
+    "market_cycle_report",
+    "short_term_report",
 ]
 
 
@@ -103,6 +105,8 @@ def _run(ticker: str, trade_date: str, config: dict, tracker: ProgressTracker) -
         signal,
         position_context.get("risk_preference", "稳健"),
     )
+    if position_context:
+        last_chunk["position_context"] = position_context
     if position_advice:
         last_chunk["position_advice"] = position_advice
 

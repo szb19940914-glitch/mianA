@@ -45,6 +45,8 @@ from tradingagents.agents.utils.agent_utils import (
     get_dragon_tiger_board,
     get_lockup_expiry,
     get_industry_comparison,
+    get_short_term_trade_framework,
+    get_market_cycle_reference,
 )
 
 from .checkpointer import checkpoint_step, clear_checkpoint, get_checkpointer, thread_id
@@ -60,7 +62,7 @@ class TradingAgentsGraph:
 
     def __init__(
         self,
-        selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup"],
+        selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup", "market_cycle", "short_term"],
         debug=False,
         config: Dict[str, Any] = None,
         callbacks: Optional[List] = None,
@@ -220,6 +222,24 @@ class TradingAgentsGraph:
                     get_news,
                     get_fundamentals,
                     get_lockup_expiry,
+                ]
+            ),
+            "market_cycle": ToolNode(
+                [
+                    get_market_cycle_reference,
+                ]
+            ),
+            "short_term": ToolNode(
+                [
+                    get_stock_data,
+                    get_indicators,
+                    get_hot_stocks,
+                    get_northbound_flow,
+                    get_concept_blocks,
+                    get_fund_flow,
+                    get_dragon_tiger_board,
+                    get_news,
+                    get_short_term_trade_framework,
                 ]
             ),
         }
@@ -395,6 +415,8 @@ class TradingAgentsGraph:
             "policy_report": final_state.get("policy_report", ""),
             "hot_money_report": final_state.get("hot_money_report", ""),
             "lockup_report": final_state.get("lockup_report", ""),
+            "market_cycle_report": final_state.get("market_cycle_report", ""),
+            "short_term_report": final_state.get("short_term_report", ""),
             "investment_debate_state": {
                 "bull_history": final_state["investment_debate_state"]["bull_history"],
                 "bear_history": final_state["investment_debate_state"]["bear_history"],
@@ -416,6 +438,8 @@ class TradingAgentsGraph:
             },
             "investment_plan": final_state["investment_plan"],
             "final_trade_decision": final_state["final_trade_decision"],
+            "position_context": final_state.get("position_context"),
+            "position_advice": final_state.get("position_advice"),
         }
 
         # Save to file. Reject ticker values that would escape the
@@ -424,9 +448,14 @@ class TradingAgentsGraph:
         directory = Path(self.config["results_dir"]) / safe_ticker / "TradingAgentsStrategy_logs"
         directory.mkdir(parents=True, exist_ok=True)
 
-        log_path = directory / f"full_states_log_{trade_date}.json"
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        log_path = directory / f"full_states_log_{trade_date}_{timestamp}.json"
         with open(log_path, "w", encoding="utf-8") as f:
             json.dump(self.log_states_dict[str(trade_date)], f, indent=4)
+
+        from web.history import prune_history
+
+        prune_history(Path(self.config["results_dir"]), self.config.get("history_max_entries", 10))
 
     def process_signal(self, full_signal):
         """Process a signal to extract the core decision."""

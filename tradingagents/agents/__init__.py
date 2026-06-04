@@ -5,8 +5,10 @@ from .analysts.fundamentals_analyst import create_fundamentals_analyst
 from .analysts.hot_money_tracker import create_hot_money_tracker
 from .analysts.lockup_watcher import create_lockup_watcher
 from .analysts.market_analyst import create_market_analyst
+from .analysts.market_cycle_analyst import create_market_cycle_analyst
 from .analysts.news_analyst import create_news_analyst
 from .analysts.policy_analyst import create_policy_analyst
+from .analysts.short_term_analyst import create_short_term_analyst
 from .analysts.social_media_analyst import create_social_media_analyst
 
 from .quality_gate import create_quality_gate
@@ -35,11 +37,13 @@ __all__ = [
     "create_hot_money_tracker",
     "create_lockup_watcher",
     "create_market_analyst",
+    "create_market_cycle_analyst",
     "create_neutral_debator",
     "create_news_analyst",
     "create_aggressive_debator",
     "create_policy_analyst",
     "create_quality_gate",
+    "create_short_term_analyst",
     "create_portfolio_manager",
     "create_conservative_debator",
     "create_social_media_analyst",

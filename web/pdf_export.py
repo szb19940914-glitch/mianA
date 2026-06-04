@@ -123,6 +123,8 @@ _REPORT_SECTIONS = [
     ("policy_report", "政策分析报告"),
     ("hot_money_report", "游资追踪报告"),
     ("lockup_report", "解禁/减持报告"),
+    ("market_cycle_report", "近20年牛熊周期报告"),
+    ("short_term_report", "3-5天短线操作报告"),
 ]
 
 
