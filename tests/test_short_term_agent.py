@@ -4,6 +4,9 @@ from tradingagents.agents.analysts.short_term_analyst import create_short_term_a
 from tradingagents.agents.utils.signal_data_tools import get_short_term_trade_framework
 from tradingagents.graph.conditional_logic import ConditionalLogic
 from tradingagents.graph.propagation import Propagator
+from web.components.report_viewer import _ANALYST_SECTIONS
+from web.pdf_export import _REPORT_SECTIONS
+from web.progress import PIPELINE_STAGES
 
 
 def test_short_term_framework_includes_price_waterlines():
@@ -15,6 +18,16 @@ def test_short_term_framework_includes_price_waterlines():
     assert "突破买入线" in report
     assert "止损线" in report
     assert "第二止盈线" in report
+    assert "明日盘中盯盘清单" in report
+    assert "盘前看什么" in report
+    assert "开盘30分钟怎么判断" in report
+    assert "盘中什么时候加/减仓" in report
+
+
+def test_short_term_is_first_analyst_surface():
+    assert PIPELINE_STAGES[0]["id"] == "short_term"
+    assert _ANALYST_SECTIONS[0][0] == "short_term_report"
+    assert _REPORT_SECTIONS[0][0] == "short_term_report"
 
 
 def test_short_term_agent_writes_report_when_no_tool_calls():

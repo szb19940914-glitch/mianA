@@ -116,6 +116,7 @@ def _signal_color(signal: str) -> tuple[int, int, int]:
 
 
 _REPORT_SECTIONS = [
+    ("short_term_report", "3-5天短线操作报告"),
     ("market_report", "技术分析报告"),
     ("sentiment_report", "市场情绪报告"),
     ("news_report", "新闻舆情报告"),
@@ -124,7 +125,6 @@ _REPORT_SECTIONS = [
     ("hot_money_report", "游资追踪报告"),
     ("lockup_report", "解禁/减持报告"),
     ("market_cycle_report", "近20年牛熊周期报告"),
-    ("short_term_report", "3-5天短线操作报告"),
 ]
 
 

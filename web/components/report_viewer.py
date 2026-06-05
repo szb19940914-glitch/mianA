@@ -24,6 +24,7 @@ def _signal_style(signal: str) -> tuple[str, str]:
 
 
 _ANALYST_SECTIONS = [
+    ("short_term_report", "🎯 3-5天短线操作"),
     ("market_report", "📊 技术分析"),
     ("sentiment_report", "💬 市场情绪"),
     ("news_report", "📰 新闻舆情"),
@@ -32,7 +33,6 @@ _ANALYST_SECTIONS = [
     ("hot_money_report", "🔥 游资追踪"),
     ("lockup_report", "🔒 解禁/减持"),
     ("market_cycle_report", "🕰️ 近20年牛熊周期"),
-    ("short_term_report", "🎯 3-5天短线操作"),
 ]
 
 
@@ -157,7 +157,8 @@ def render_report(
         content = final_state.get(key, "")
         if not content:
             continue
-        with st.expander(title, expanded=False):
+        expanded = key in {"market_cycle_report", "short_term_report"}
+        with st.expander(title, expanded=expanded):
             st.markdown(_strip_think(str(content)))
 
     debate = final_state.get("investment_debate_state")

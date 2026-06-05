@@ -42,8 +42,12 @@ def render_progress(tracker: ProgressTracker) -> None:
     pct = completed / total if total else 0
     st.progress(pct, text=f"{completed}/{total} 阶段完成  ·  {_format_time(tracker.elapsed)}")
 
-    analyst_stages = PIPELINE_STAGES[:7]
-    post_stages = PIPELINE_STAGES[7:]
+    quality_gate_index = next(
+        (i for i, stage in enumerate(PIPELINE_STAGES) if stage["id"] == "quality_gate"),
+        len(PIPELINE_STAGES),
+    )
+    analyst_stages = PIPELINE_STAGES[:quality_gate_index]
+    post_stages = PIPELINE_STAGES[quality_gate_index:]
 
     st.markdown(
         '<div style="margin:0.5rem 0 0.3rem; font-size:0.85rem; color:#888;">ANALYSTS</div>',

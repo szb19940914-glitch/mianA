@@ -12,10 +12,10 @@ from web.progress import PIPELINE_STAGES, ProgressTracker
 _REPORT_KEY_TO_STAGE = {s["report_key"]: s["id"] for s in PIPELINE_STAGES}
 
 _ANALYST_REPORT_KEYS = [
+    "short_term_report",
     "market_report", "sentiment_report", "news_report",
     "fundamentals_report", "policy_report", "hot_money_report", "lockup_report",
     "market_cycle_report",
-    "short_term_report",
 ]
 
 
@@ -126,7 +126,7 @@ def run_analysis_in_thread(
     tracker.ticker = ticker
     tracker.trade_date = trade_date
     tracker.is_running = True
-    tracker.mark_stage_active("market")
+    tracker.mark_stage_active("short_term")
 
     def _target() -> None:
         try:

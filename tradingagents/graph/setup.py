@@ -27,7 +27,7 @@ class GraphSetup:
         self.conditional_logic = conditional_logic
 
     def setup_graph(
-        self, selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup", "market_cycle", "short_term"]
+        self, selected_analysts=["short_term", "market", "social", "news", "fundamentals", "policy", "hot_money", "lockup", "market_cycle"]
     ):
         """Set up and compile the agent workflow graph.
 

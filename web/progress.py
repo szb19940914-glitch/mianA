@@ -9,6 +9,7 @@ from typing import Any, Optional
 
 
 PIPELINE_STAGES: list[dict[str, str]] = [
+    {"id": "short_term", "name": "短线操作", "icon": "🎯", "report_key": "short_term_report"},
     {"id": "market", "name": "技术分析", "icon": "📊", "report_key": "market_report"},
     {"id": "social", "name": "情绪分析", "icon": "💬", "report_key": "sentiment_report"},
     {"id": "news", "name": "新闻舆情", "icon": "📰", "report_key": "news_report"},
@@ -17,7 +18,6 @@ PIPELINE_STAGES: list[dict[str, str]] = [
     {"id": "hot_money", "name": "游资追踪", "icon": "🔥", "report_key": "hot_money_report"},
     {"id": "lockup", "name": "解禁监控", "icon": "🔒", "report_key": "lockup_report"},
     {"id": "market_cycle", "name": "牛熊周期", "icon": "🕰️", "report_key": "market_cycle_report"},
-    {"id": "short_term", "name": "短线操作", "icon": "🎯", "report_key": "short_term_report"},
     {"id": "quality_gate", "name": "质量门控", "icon": "✅", "report_key": "data_quality_summary"},
     {"id": "debate", "name": "多空辩论", "icon": "⚔️", "report_key": "investment_plan"},
     {"id": "trader", "name": "交易决策", "icon": "💹", "report_key": "trader_investment_plan"},

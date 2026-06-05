@@ -62,7 +62,7 @@ class TradingAgentsGraph:
 
     def __init__(
         self,
-        selected_analysts=["market", "social", "news", "fundamentals", "policy", "hot_money", "lockup", "market_cycle", "short_term"],
+        selected_analysts=["short_term", "market", "social", "news", "fundamentals", "policy", "hot_money", "lockup", "market_cycle"],
         debug=False,
         config: Dict[str, Any] = None,
         callbacks: Optional[List] = None,
